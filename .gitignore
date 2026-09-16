@@ -1,0 +1,46 @@
+# ===== 大媒体文件（不入库，本地运行时生成）=====
+*.mp4
+*.mov
+*.webm
+*.mkv
+*.flv
+*.mp3
+*.wav
+*.aac
+*.m4a
+*.ogg
+
+# ===== 密钥 / 凭证（绝不入库）=====
+*.env
+.env
+agnes.env
+*.key
+*.pem
+browser-state.json
+storage_state.json
+
+# ===== 浏览器 profile（含登录态，不入库）=====
+.browser-profile/
+chrome-user-data/
+playwright/.cache/
+
+# ===== 依赖 / 缓存 =====
+node_modules/
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# ===== 日志 / 临时 =====
+*.log
+*.tmp
+tmp/
+run/
+
+# ===== 系统 =====
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ===== 大字体（用户自备 simhei.ttf，放仓库根或 scripts/）=====
+simhei.ttf
