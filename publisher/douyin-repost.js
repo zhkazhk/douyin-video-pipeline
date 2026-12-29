@@ -12,7 +12,7 @@ const fs = require('fs');
 const { selectBgm } = require('./bgm-select.js');
 const { ensurePublic } = require('./visibility.js');
 
-const CHROME_PATH = 'C:/Program Files/Google/Chrome/Application/chrome.exe';
+const { CHROME_PATH } = require('./_browser.js');
 const USER_DATA_DIR = path.join(__dirname, '.browser-profile');
 const ROOT = path.join(__dirname, '..');
 const MANAGE = 'https://creator.douyin.com/creator-micro/content/manage';

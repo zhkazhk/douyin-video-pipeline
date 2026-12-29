@@ -11,20 +11,17 @@
 内容红线（已证实）：标题/封面/正文永不出现具体型号；
 地域年限人设句禁用具体地名/年数 → 人设用"干了大半辈子复印机维修"。
 
-用法：C:/Python314/python.exe scripts/gen_pitfalls.py
+用法：python scripts/gen_pitfalls.py
 """
 import os, subprocess, asyncio, json, shutil
 
-ROOT = r"C:\Users\CCL\WorkBuddy\2026-08-11-09-28-52"
+from _common import ROOT, SAMPLES, PACKS, WORK_ROOT, find_font
+
 FFMPEG = "ffmpeg"
 FFPROBE = "ffprobe"
-FONT = "C:/Windows/Fonts/simhei.ttf"
-SAMPLES = os.path.join(ROOT, "video-publish-agent", "samples")
-PACKS = os.path.join(ROOT, "video-publish-agent", "publish-packs")
-WORK = os.path.join(ROOT, "assets/material", "复印机的3个坑")
+FONT = find_font()
+WORK = os.path.join(WORK_ROOT, "复印机的3个坑")
 os.makedirs(WORK, exist_ok=True)
-os.makedirs(SAMPLES, exist_ok=True)
-os.makedirs(PACKS, exist_ok=True)
 
 # 不设置代理，避免走已关闭的 7897 死代理导致 TTS 失败
 for k in ("HTTP_PROXY", "HTTPS_PROXY", "http_proxy", "https_proxy"):

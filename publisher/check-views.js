@@ -7,7 +7,7 @@
 'use strict';
 const { chromium } = require('playwright-core');
 const path = require('path');
-const CHROME_PATH = 'C:/Program Files/Google/Chrome/Application/chrome.exe';
+const { CHROME_PATH } = require('./_browser.js');
 const USER_DATA_DIR = path.join(__dirname, '.browser-profile');
 const MANAGE = 'https://creator.douyin.com/creator-micro/content/manage';
 const sleep = ms => new Promise(r => setTimeout(r, ms));

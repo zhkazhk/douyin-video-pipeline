@@ -1,0 +1,9 @@
+{
+  "name": "douyin-video-pipeline",
+  "version": "1.0.0",
+  "private": true,
+  "description": "抖音短视频自动化生成与投放管线（发布/运维依赖）",
+  "dependencies": {
+    "playwright-core": "^1.62.1"
+  }
+}

@@ -10,7 +10,7 @@ const fs = require('fs');
 const { selectBgm } = require('./bgm-select.js');
 const { ensurePublic } = require('./visibility.js');
 
-const CHROME_PATH = 'C:/Program Files/Google/Chrome/Application/chrome.exe';
+const { CHROME_PATH } = require('./_browser.js');
 const USER_DATA_DIR = path.join(__dirname, '.browser-profile');
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
@@ -20,7 +20,13 @@ async function main() {
 
   const ROOT = path.join(__dirname, '..');
   const base = videoFile.replace(/\.[^.]+$/, '');
-  const pack = JSON.parse(fs.readFileSync(path.join(ROOT, 'publish-packs', base + '-投放包.json'), 'utf-8'));
+  const packPath = path.join(ROOT, 'publish-packs', base + '-投放包.json');
+  if (!fs.existsSync(packPath)) {
+    console.error('投放包不存在: ' + packPath);
+    console.error('请先生成投放包（例如 python scripts/gen_pitfalls.py），或确认文件名与投放包前缀一致。');
+    process.exit(1);
+  }
+  const pack = JSON.parse(fs.readFileSync(packPath, 'utf-8'));
   const post = pack.posts.find(p => p.platform === 'douyin');
   if (!post) { console.error('投放包无抖音文案'); process.exit(1); }
 

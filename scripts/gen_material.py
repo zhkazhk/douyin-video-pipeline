@@ -8,20 +8,23 @@
   4) AI 图生视频另走 VideoGen 工具(本脚本不处理)
 
 构图统一用「重模糊放大背景 + 居中清晰主体」，规避源图仅 ~320px 放大发虚的问题。
+
+前置条件：需自备三张产品图，放在
+  assets/material/佳能iRC3322L/图1_整机外观.png / 图2_红头专色.png / 图3_参数汇总.png
 """
 import os, subprocess, asyncio, json
 
-BASE = r"C:\Users\CCL\WorkBuddy\2026-08-11-09-28-52\assets\material\佳能iRC3322L"
+from _common import ROOT
+
+BASE = os.path.join(ROOT, "assets", "material", "佳能iRC3322L")
 IMG1 = os.path.join(BASE, "图1_整机外观.png")
 IMG2 = os.path.join(BASE, "图2_红头专色.png")
 IMG3 = os.path.join(BASE, "图3_参数汇总.png")
 
 FFMPEG = "ffmpeg"
-PY = r"C:\Users\CCL\.workbuddy\binaries\python\versions\3.13.12\python.exe"
 
-# 代理(edge-tts 走 Clash)
-os.environ.setdefault("HTTPS_PROXY", "http://127.0.0.1:7897")
-os.environ.setdefault("HTTP_PROXY", "http://127.0.0.1:7897")
+# 若所在网络访问 edge-tts 需要代理，请自行设置 HTTPS_PROXY 环境变量，
+# 例如：set HTTPS_PROXY=http://127.0.0.1:7897 （本脚本不再硬编码代理地址）
 
 
 def run(cmd):
@@ -125,6 +128,13 @@ def make_flash(imgs, out, vo_text):
 
 
 def main():
+    missing = [p for p in (IMG1, IMG2, IMG3) if not os.path.exists(p)]
+    if missing:
+        raise SystemExit(
+            "缺少源图（本脚本处理的是已有产品图，不负责生成）：\n  "
+            + "\n  ".join(missing)
+            + f"\n请把它们放到 {BASE} 后重试。"
+        )
     os.makedirs(os.path.join(BASE, "broll"), exist_ok=True)
     os.makedirs(os.path.join(BASE, "covers"), exist_ok=True)
     os.makedirs(os.path.join(BASE, "flash"), exist_ok=True)

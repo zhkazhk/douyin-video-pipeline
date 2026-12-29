@@ -7,22 +7,28 @@
 """
 import os, subprocess, asyncio, tempfile
 
-BASE = r"C:\Users\CCL\WorkBuddy\2026-08-11-09-28-52\assets\material\佳能iRC3322L"
-FFMPEG = "ffmpeg"
-PY = None
-os.environ.setdefault("HTTPS_PROXY", "http://127.0.0.1:7897")
-os.environ.setdefault("HTTP_PROXY", "http://127.0.0.1:7897")
+from _common import ROOT
 
-AGNES = None
-for f in os.listdir(os.path.join(BASE, "agnes")):
-    if f.endswith(".mp4"):
-        AGNES = os.path.join(BASE, "agnes", f)
-        break
+BASE = os.path.join(ROOT, "assets", "material", "佳能iRC3322L")
+FFMPEG = "ffmpeg"
+
+# 若所在网络访问 edge-tts 需要代理，请自行设置 HTTPS_PROXY 环境变量
+
+
+def _first_mp4(folder):
+    """取目录下第一个 mp4；目录不存在时返回 None（不在此处报错，真正用到时再提示）。"""
+    try:
+        names = sorted(n for n in os.listdir(folder) if n.endswith(".mp4"))
+    except FileNotFoundError:
+        return None
+    return os.path.join(folder, names[0]) if names else None
+
+
+AGNES = _first_mp4(os.path.join(BASE, "agnes"))
 IMG1 = os.path.join(BASE, "图1_整机外观.png")
 IMG2 = os.path.join(BASE, "图2_红头专色.png")
 IMG3 = os.path.join(BASE, "图3_参数汇总.png")
 OUTDIR = os.path.join(BASE, "成片")
-os.makedirs(OUTDIR, exist_ok=True)
 
 # (视频源[mp4 或 png], 该段云希解说)
 SEGS = [
@@ -98,6 +104,15 @@ def make_agnes_clip(mp4, d, out):
 
 
 def main():
+    missing = [p for p in (AGNES, IMG1, IMG2, IMG3) if not (p and os.path.exists(p))]
+    if missing:
+        raise SystemExit(
+            "缺少素材（本脚本拼接的是已准备好的素材）：\n  "
+            + "\n  ".join(str(m) for m in missing)
+            + f"\n请把 AI 开场视频放 {os.path.join(BASE, 'agnes')}，"
+              f"三张产品图放 {BASE} 后重试。"
+        )
+    os.makedirs(OUTDIR, exist_ok=True)
     clips, durs, audios = [], [], []
     for i, (src, text) in enumerate(SEGS):
         a = os.path.join(OUTDIR, f"_seg{i}_vo.mp3")

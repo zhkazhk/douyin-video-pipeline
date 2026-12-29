@@ -12,21 +12,20 @@
 内容红线（已证实）：标题/字幕/正文永不出现具体型号；
 地域年限人设句禁用具体地名/年数 → 人设用"干了大半辈子复印机维修"。
 
-用法：C:/Python314/python.exe scripts/gen_pitfalls_10s.py
+用法：python scripts/gen_pitfalls_10s.py
+     （需自备一段 9:16 实拍底片：默认读 assets/material/底片.mp4，
+       或用环境变量 SRC_VIDEO 指定）
 """
 import os, subprocess, asyncio, json, shutil
 
-ROOT = r"C:\Users\CCL\WorkBuddy\2026-08-11-09-28-52"
+from _common import ROOT, SAMPLES, PACKS, WORK_ROOT, find_font
+
 FFMPEG = "ffmpeg"
 FFPROBE = "ffprobe"
-FONT = "C:/Windows/Fonts/simhei.ttf"
-SRC = os.path.join(ROOT, "video-publish-agent", "output", "agnes", "agnes_video_1787204710.mp4")
-SAMPLES = os.path.join(ROOT, "video-publish-agent", "samples")
-PACKS = os.path.join(ROOT, "video-publish-agent", "publish-packs")
-WORK = os.path.join(ROOT, "assets", "material", "复印机的3个坑_10s")
+FONT = find_font()
+SRC = os.environ.get("SRC_VIDEO") or os.path.join(ROOT, "assets", "material", "底片.mp4")
+WORK = os.path.join(WORK_ROOT, "复印机的3个坑_10s")
 os.makedirs(WORK, exist_ok=True)
-os.makedirs(SAMPLES, exist_ok=True)
-os.makedirs(PACKS, exist_ok=True)
 
 # 不设置代理，避免走已关闭的 7897 死代理导致 TTS 失败
 for k in ("HTTP_PROXY", "HTTPS_PROXY", "http_proxy", "https_proxy"):
@@ -88,6 +87,14 @@ def tts(text, out):
 
 
 def main():
+    os.chdir(ROOT)  # 字体以相对路径传给 ffmpeg，需保证 cwd 为仓库根
+    if not os.path.exists(SRC):
+        raise SystemExit(
+            f"底片不存在: {SRC}\n"
+            "  本脚本需要一段 9:16 实拍底片。请放到 assets/material/底片.mp4，\n"
+            "  或用环境变量 SRC_VIDEO 指定路径；\n"
+            "  提示：不想准备素材的话，可直接用 scripts/gen_pitfalls.py（PIL 自产画面，零素材依赖）。"
+        )
     print("═══ 生成「复印机的3个坑」10秒版（复印机实拍素材）═══")
     # 字体相对路径（避免 C:/ 冒号被 ffmpeg 当分隔符）
     font_rel = os.path.relpath(os.path.join(WORK, "simhei.ttf"), ROOT).replace("\\", "/")

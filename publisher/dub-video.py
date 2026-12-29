@@ -74,7 +74,7 @@ def main() -> int:
         # -- 1/3 配音 ------------------------------------------------------ #
         print("1/3 生成云希配音（小帅声线）…")
         result = subprocess.run(
-            [str(cfg.tts.python_bin), str(cfg.paths.scripts / "make-voiceover.py"),
+            [str(cfg.tts.python_bin), str(Path(__file__).resolve().parent / "make-voiceover.py"),
              str(voice), "|".join(sentences)],
             cwd=str(cfg.paths.root),
         )

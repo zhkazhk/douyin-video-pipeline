@@ -42,5 +42,16 @@ run/
 Thumbs.db
 desktop.ini
 
-# ===== 大字体（用户自备 simhei.ttf，放仓库根或 scripts/）=====
+# ===== 生成物 / 中间产物（运行时自动创建）=====
+samples/
+publish-packs/
+work/
+frames/
+assets/voice/
+assets/material/
+assets/bgm_pool_state.json
+scripts/_covtmp/
+
+# ===== 大字体（用户自备，放 assets/fonts/）=====
 simhei.ttf
+assets/fonts/

@@ -3,10 +3,12 @@
 """给佳能 iRC3322L 封面叠加爆款黄字（顶部小黄字标签 + 居中大黄字粗黑描边 + 白字副标题 + 底部品牌）。"""
 import os, subprocess, tempfile
 
+from _common import ROOT, find_font
+
 FFMPEG = "ffmpeg"
-FONT = "C:/Windows/Fonts/simhei.ttf"
+FONT = find_font()
 FONT_REL = "scripts/_covtmp/simhei.ttf"  # 拷贝到项目内，用相对路径避免 filter 里冒号被当分隔符
-SRC_DIR = "assets/material/佳能iRC3322L/covers"
+SRC_DIR = os.path.join(ROOT, "assets", "material", "佳能iRC3322L", "covers")
 
 # 各封面统一文案
 LABEL = "办公设备 · 内行严选"
@@ -46,6 +48,7 @@ def run(cmd):
     print("  -> done")
 
 def main():
+    os.chdir(ROOT)  # 字体以相对路径传给 ffmpeg，需保证 cwd 为仓库根
     td = "scripts/_covtmp"
     os.makedirs(td, exist_ok=True)
     import shutil

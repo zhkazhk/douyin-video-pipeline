@@ -8,7 +8,7 @@ const path = require('path');
 const fs = require('fs');
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
-const CHROME_PATH = 'C:/Program Files/Google/Chrome/Application/chrome.exe';
+const { CHROME_PATH } = require('./_browser.js');
 const USER_DATA_DIR = path.join(__dirname, '.browser-profile');
 const MANAGE = 'https://creator.douyin.com/creator-micro/content/manage';
 
@@ -130,7 +130,9 @@ async function main() {
     else { console.log('🟢 已转为私密'); results.push({ kw, status: 'private' }); }
   }
 
-  fs.writeFileSync(path.join(__dirname, '..', 'frames', 'make_private_results.json'),
+  const outDir = path.join(__dirname, '..', 'frames');
+  fs.mkdirSync(outDir, { recursive: true });
+  fs.writeFileSync(path.join(outDir, 'make_private_results.json'),
     JSON.stringify(results, null, 2), 'utf-8');
   console.log('\n════ 全部完成 ════');
   console.log(JSON.stringify(results, null, 2));

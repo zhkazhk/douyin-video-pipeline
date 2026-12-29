@@ -19,26 +19,29 @@
 """
 import os, subprocess, asyncio, shutil, json
 
-ROOT = r"C:\Users\CCL\WorkBuddy\2026-08-11-09-28-52"
-BASE = os.path.join(ROOT, "assets/material/佳能iRC3322L")
+from _common import ROOT, SAMPLES, PACKS, find_font
+
+BASE = os.path.join(ROOT, "assets", "material", "佳能iRC3322L")
 FFMPEG = "ffmpeg"
 FFPROBE = "ffprobe"
-PY_EDGE = r"C:\Users\CCL\.workbuddy\binaries\python\versions\3.13.12\python.exe"
-FONT = "C:/Windows/Fonts/simhei.ttf"
+FONT = find_font()
 FONT_REL = "scripts/_covtmp/simhei.ttf"
-SAMPLES = os.path.join(ROOT, "video-publish-agent/samples")
-PACKS = os.path.join(ROOT, "video-publish-agent/publish-packs")
 WORK = os.path.join(BASE, "隔离测试")
 os.makedirs(WORK, exist_ok=True)
-os.makedirs(SAMPLES, exist_ok=True)
-os.makedirs(PACKS, exist_ok=True)
-os.environ.setdefault("HTTPS_PROXY", "http://127.0.0.1:7897")
-os.environ.setdefault("HTTP_PROXY", "http://127.0.0.1:7897")
 
-AGNES = None
-for f in os.listdir(os.path.join(BASE, "agnes")):
-    if f.endswith(".mp4"):
-        AGNES = os.path.join(BASE, "agnes", f); break
+# 若所在网络访问 edge-tts 需要代理，请自行设置 HTTPS_PROXY 环境变量
+
+
+def _first_mp4(folder):
+    """取目录下第一个 mp4；目录不存在时返回 None（不在此处报错，真正用到时再提示）。"""
+    try:
+        names = sorted(n for n in os.listdir(folder) if n.endswith(".mp4"))
+    except FileNotFoundError:
+        return None
+    return os.path.join(folder, names[0]) if names else None
+
+
+AGNES = _first_mp4(os.path.join(BASE, "agnes"))
 IMG1 = os.path.join(BASE, "图1_整机外观.png")
 IMG2 = os.path.join(BASE, "图2_红头专色.png")
 IMG3 = os.path.join(BASE, "图3_参数汇总.png")
@@ -259,6 +262,14 @@ def burn_cover(body_video, cover_png, out_final):
 
 
 def main():
+    missing = [p for p in (AGNES, IMG1, IMG2, IMG3, COVER_BG) if not (p and os.path.exists(p))]
+    if missing:
+        raise SystemExit(
+            "缺少素材（本脚本复用既有 B-roll / 封面）：\n  "
+            + "\n  ".join(str(m) for m in missing)
+            + f"\n请把 AI 开场视频放 {os.path.join(BASE, 'agnes')}，"
+              f"三张产品图与封面放 {BASE} 后重试。"
+        )
     for arm, cfg in ARMS.items():
         print(f"\n════ 生成 {arm} ════")
         cover_png = os.path.join(WORK, f"{arm}_封面.png")

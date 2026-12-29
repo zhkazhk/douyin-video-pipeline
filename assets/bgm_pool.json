@@ -1,0 +1,16 @@
+{
+  "description": "抖音账号默认 BGM 曲库。后续视频不再把 BGM 烧进文件，改用抖音 App 内置音乐库在发布时选曲。发布脚本按 order 顺序循环取用。",
+  "mode": "douyin_in_app",
+  "songs": [
+    { "order": 1,  "title": "朋友",            "artist": "周华健",   "keyword": "朋友 周华健" },
+    { "order": 2,  "title": "讲不出再见",      "artist": "谭咏麟",   "keyword": "讲不出再见 谭咏麟" },
+    { "order": 3,  "title": "光辉岁月",        "artist": "Beyond",   "keyword": "光辉岁月 Beyond" },
+    { "order": 4,  "title": "一生何求",        "artist": "陈百强",   "keyword": "一生何求 陈百强" },
+    { "order": 5,  "title": "千千阙歌",        "artist": "陈慧娴",   "keyword": "千千阙歌 陈慧娴" },
+    { "order": 6,  "title": "笑看风云",        "artist": "郑少秋",   "keyword": "笑看风云 郑少秋" },
+    { "order": 7,  "title": "沉默是金",        "artist": "张国荣",   "keyword": "沉默是金 张国荣" },
+    { "order": 8,  "title": "红日",            "artist": "李克勤",   "keyword": "红日 李克勤" },
+    { "order": 9,  "title": "沧海一声笑",      "artist": "许冠杰",   "keyword": "沧海一声笑 许冠杰" },
+    { "order": 10, "title": "男儿当自强",      "artist": "林子祥",   "keyword": "男儿当自强 林子祥" }
+  ]
+}

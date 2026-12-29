@@ -1,0 +1,7 @@
+# 视频生成（scripts/）所需依赖
+# 安装：pip install -r requirements.txt
+#
+# 注意：edge-tts 必须 ≥ 7.4。旧版（实测 7.2.8）的鉴权 token 算法已过期，
+# 微软服务端会直接返回 403 WSServerHandshakeError；升级即可恢复。
+edge-tts>=7.4.3
+Pillow>=10.0
