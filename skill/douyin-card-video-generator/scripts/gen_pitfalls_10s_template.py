@@ -14,25 +14,21 @@
 用法：
 1. 把本文件复制到目标项目的 scripts/ 下并重命名，例如 scripts/gen_墨盒的3个真相_10s.py。
 2. 修改下面的 TOPIC / SRC_VIDEO / TITLE_TEXT / VO / CAPTIONS / TITLE_DY / BODY / TAGS。
-3. 运行：C:/Python314/python.exe scripts/gen_墨盒的3个真相_10s.py
+3. 运行：python scripts/gen_墨盒的3个真相_10s.py
 """
 import os, subprocess, asyncio, json, shutil
 
-# 自动以脚本所在目录的上级作为项目根目录（脚本放在 <project>/scripts/ 下）
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+from _common import ROOT, SAMPLES, PACKS, WORK_ROOT, find_font
+
 FFMPEG = "ffmpeg"
 FFPROBE = "ffprobe"
-FONT = "C:/Windows/Fonts/simhei.ttf"
+FONT = find_font()
 
 TOPIC = "复印机的3个坑_10s"        # ← 改成当前主题
-SRC_VIDEO = os.path.join(ROOT, "video-publish-agent", "output", "agnes", "agnes_video_1787204710.mp4")  # ← 底片路径
+SRC_VIDEO = os.environ.get("SRC_VIDEO") or os.path.join(ROOT, "assets", "material", "底片.mp4")  # ← 底片路径
 
-SAMPLES = os.path.join(ROOT, "video-publish-agent", "samples")
-PACKS = os.path.join(ROOT, "video-publish-agent", "publish-packs")
-WORK = os.path.join(ROOT, "assets", "material", TOPIC)
+WORK = os.path.join(WORK_ROOT, TOPIC)
 os.makedirs(WORK, exist_ok=True)
-os.makedirs(SAMPLES, exist_ok=True)
-os.makedirs(PACKS, exist_ok=True)
 
 # 不设置代理，避免走已关闭的 7897 死代理导致 TTS 失败
 for k in ("HTTP_PROXY", "HTTPS_PROXY", "http_proxy", "https_proxy"):

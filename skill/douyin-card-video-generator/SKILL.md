@@ -29,7 +29,7 @@ This skill produces a 15–50 second vertical video (1080×1920) for Douyin from
 ## Workflow
 
 1. **Copy the template script** into the target project:
-   - Source: `~/.workbuddy/skills/douyin-card-video-generator/scripts/gen_pitfalls_template.py`
+   - Source: `skill/douyin-card-video-generator/scripts/gen_pitfalls_template.py` (本仓库内)
    - Target: `<project>/scripts/gen_<topic>.py`
 2. **Edit the script**:
    - Change `TOPIC` to a short folder-safe name (e.g., `墨盒的3个真相`).
@@ -39,21 +39,22 @@ This skill produces a 15–50 second vertical video (1080×1920) for Douyin from
    - Make sure `TAGS` are 3–4 relevant hashtags (without #, the script appends them).
 3. **Run the generator**:
    ```bash
-   C:/Python314/python.exe scripts/gen_<topic>.py
+   python scripts/gen_<topic>.py
    ```
-   - Requires Python 3.14+ with `Pillow` and `edge_tts` installed.
+   - Requires Python 3.10+ with `Pillow` and `edge_tts` installed.
    - `ffmpeg` and `ffprobe` must be on PATH.
    - The script clears `HTTP_PROXY`/`HTTPS_PROXY` to avoid sending TTS requests through a dead local proxy.
+   - 路径/字体由 `scripts/_common.py` 解析：换机器无需改代码，见仓库 README「字体」一节。
 4. **Validate compliance** before publishing:
    - Search title/body for: `佳能`, `上海`, `徐汇`, `iRC`, `型号`, `20多年`, `柯美`, `惠普`, `富士`, etc.
    - Check the first frame of the output video is the intended yellow-title cover.
 5. **Publish**:
    ```bash
-   cd video-publish-agent
-   NODE_OPTIONS= NODE_PATH=C:/Users/CCL/.workbuddy/binaries/node/workspace/node_modules \
-   C:/Users/CCL/.workbuddy/binaries/node/versions/22.12.0/node.exe scripts/douyin-upload4.js <topic>.mp4
+   # 在仓库根目录执行（首次运行需扫码登录）
+   node publisher/douyin-upload4.js <topic>.mp4
    ```
-   - The upload script reads `<project>/video-publish-agent/publish-packs/<topic>-投放包.json`.
+   - The upload script reads `<repo>/publish-packs/<topic>-投放包.json`
+     and `<repo>/samples/<topic>.mp4`.
 
 ## Technical notes
 
